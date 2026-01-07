@@ -1,0 +1,255 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'PP Mori', sans-serif;
+    color: #fff;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url("img2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    height: 90vh;
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.25); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: scale(0.2);
+    animation: zoom-in 1s ease forwards;
+}
+
+@keyframes zoom-in {
+    100% { transform: scale(1); }
+}
+
+header {
+    width: 100%;
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 25px;
+}
+
+.navbar a {
+    font-size: 1.1rem;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 35px;
+    border-bottom: 2px solid transparent;
+    transition: 0.5s;
+}
+
+.navbar a:hover, .navbar a.active {
+    border-color: #E74977;
+    color: #E74977;
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    padding: 20px 3%;
+    gap: 40px;
+}
+
+.contact-box h2 {
+    font-size: clamp(2rem, 3.2vw, 3.5rem);
+    margin-bottom: 10px;
+}
+
+.contact-box .desc {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.contact-detail i {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #E74977;
+    font-size: 1.5rem;
+    padding: 15px;
+    border-radius: 12px;
+    margin-right: 15px;
+}
+
+.contact-detail .detail p {
+    font-size: 1.1rem;
+    width: 160px;
+}
+
+form {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.heading {
+    display: inline-block;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    background: rgba(231, 73, 119, 0.15);
+    padding: 5px 15px;
+    border-radius: 10px;
+}
+
+.field-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+textarea {
+    grid-column: 1 / -1;
+    height: 150px;
+    resize: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #E74977;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 35px;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.5s;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+
+@media (max-width: 992px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    /* 1. Header aur Menu Icon Alignment */
+    header {
+        padding: 20px 5%;
+        display: flex;
+        align-items: center; /* Logo aur Icon ko ek line mein laane ke liye */
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .menu-icon i {
+        font-size: 24px; /* Icon size thora sa chota kiya taake logo se match kare */
+        line-height: 1;
+    }
+
+    /* 2. Navbar Distance Fix */
+    .navbar {
+        position: absolute;
+        top: 70px; /* Icon se munasib fasla */
+        right: 5%;
+        display: none;
+        flex-direction: column;
+        background: rgba(50, 50, 50, 0.95);
+        backdrop-filter: blur(15px);
+        width: 180px; /* Thora compact menu */
+        padding: 20px;
+        border-radius: 15px;
+        gap: 15px;
+        z-index: 1000;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    /* 3. Form aur Entry Data Size Fix */
+    .contact-container {
+        grid-template-columns: 1fr; /* Mobile par single column */
+        padding: 10px 5% 40px;
+        gap: 30px;
+    }
+
+    form {
+        padding: 25px 15px; /* Side padding barhayi taake inputs tight na lagein */
+        width: 100% !important; /* Force full width */
+        margin: 0 auto;
+    }
+
+    .field-box {
+        grid-template-columns: 1fr !important; /* 100% single column for inputs */
+        gap: 15px;
+    }
+
+    input, textarea {
+        width: 100% !important;
+        font-size: 16px !important; /* Mobile zoom issue fix karne ke liye standard size */
+        padding: 14px; /* Typing area bada karne ke liye */
+        border-radius: 10px;
+    }
+
+    .heading {
+        font-size: 1.5rem; /* Mobile par heading choti */
+        width: 100%;
+        text-align: center;
+    }
+}

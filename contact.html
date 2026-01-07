@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaviaCode</title>
+    <link rel="icon" type="image/x-icon" href="images.png">
+    <link rel="stylesheet" href="contact.css">
+     <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="logo"><span style="font-size: 2vw; color: #E74977;">.</span>PORTFOLIO</a>
+
+            <nav class="navbar">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="#">Portfolio</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars" id="menu-bars"></i>
+                <i class="fa-solid fa-xmark" id="menu-close" style="display: none;"></i>
+            </div>
+        </header>
+        <section class="contact">
+            <div class="contact-container">
+                <div class="contact-box" style="width: 32vw">
+                    <h2>Let <span style="color: #E74977">'s</span> Work<span>Together</span>.</h2>
+                   
+
+                        <div class="contact-detail">
+                            <i class="ri-phone-fill"></i>
+                            <div class="detail">
+                                <p style="color: #E74977">Phone</p>
+                                <p>(+92) 370-4242722 </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail">
+                            <i class="ri-mail-fill"></i>
+                            <div class="detail">
+                                <p style="color: #E74977">E-mail</p>
+                                <p>almush313@gmail.com</p>
+                            </div>
+                        </div>
+                </div>
+
+                <div class="contact-box" style="width: 50vw ,">
+                    <form action="" >
+                        <h2 class="heading">contact<span style="color: #E74977">Me!</span></h2> 
+                        <div class="field-box">
+                            <input style="width: 21vw;"  type="text" placeholder="Full Name" required>
+                            <input style="width: 21vw;"  type="email" placeholder="Email Address" required>
+                            <input style="width: 21vw;"  type="text" placeholder="Phone Number" required>
+                            <input style="width: 21vw;"  type="text" placeholder="Email Subject" required>
+                            <textarea style="width: 44vw;" name="" id="" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>                       
+                    </form>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+
+
+
+    <script>
+        function toggleMenu() {
+    const navbar = document.querySelector('.navbar');
+    const bars = document.getElementById('menu-bars');
+    const close = document.getElementById('menu-close');
+    navbar.classList.toggle('active');
+
+    if(navbar.classList.contains('active')) {
+        bars.style.display = 'none';
+        close.style.display = 'block';
+    } else {
+        bars.style.display = 'block';
+        close.style.display = 'none';
+    }
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaviaCode</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/x-icon" href="images.png">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="logo"><span style="font-size: 2vw; color: #E74977;">.</span>PORTFOLIO</a>
+
+            <nav class="navbar">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="#">Portfolio</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars" id="menu-bars"></i>
+                <i class="fa-solid fa-xmark" id="menu-close" style="display: none;"></i>
+            </div>
+        </header>
+        <section>
+            <div class="home-img">
+                <div class="box">
+                   <div class="in">
+                       <img src="images.png" alt="profile">
+                   </div>
+                </div>                
+            </div>
+            <div class="home-info">
+                <h2>About <span style="color:#E74977"> Me </span></h2>
+                <h3>Front-End Developer</h3>
+                <p>I am a web developer who is an expert in HTML, CSS, JavaScript, and GSAP. I have a deep understanding of web development and excel at creating responsive, user-friendly, and interactive websites. My skills include:<br><br>
+
+                - HTML: Semantic markup, accessibility, and structuring<br>
+                - CSS: Responsive design, animations, and layouts<br>
+                - JavaScript: DOM manipulation, event handling, and dynamic effects<br>
+                - GSAP: Complex animations and transitions<br><br>
+
+                 I am always eager to improve my skills and take on new challenges. If you'd like to work on a project together, please get in touch!<br><br>
+
+                 -I don't just build websites; I build digital journeys.
+                </p>     
+                <a href="#"  class="btn">Read More</a>
+            </div>
+
+        </section>
+    </div>
+
+
+
+    
+    <script>
+        function toggleMenu() {
+    const navbar = document.querySelector('.navbar');
+    navbar.classList.toggle('active');
+    }
+    function toggleMenu() {
+    const navbar = document.querySelector('.navbar');
+    const bars = document.getElementById('menu-bars');
+    const close = document.getElementById('menu-close');
+
+    navbar.classList.toggle('active');
+
+    // Icon change karne ka logic
+    if (navbar.classList.contains('active')) {
+        bars.style.display = 'none';
+        close.style.display = 'block';
+    } else {
+        bars.style.display = 'block';
+        close.style.display = 'none';
+    }
+}
+    </script>
+</body>
+</html>

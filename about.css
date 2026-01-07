@@ -1,0 +1,209 @@
+/* --- UNIVERSAL RESET --- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'PP Mori', sans-serif;
+    color: #fff;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url("img2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    height: 90vh; /* Screenshot ke mutabiq height maintain ki hai */
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.25); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    backdrop-filter: blur(45px); /* Aapne blur barhane ka kaha tha */
+    -webkit-backdrop-filter: blur(45px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: scale(0.2);
+    animation: zoom-in 1s ease forwards;
+}
+
+@keyframes zoom-in {
+    100% { transform: scale(1); }
+}
+
+/* --- HEADER --- */
+header {
+    width: 100%;
+    padding: 25px 5%;
+    padding-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 25px; /* Fixed size for consistency */
+}
+
+.navbar a {
+    font-size: 1.1rem;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 35px;
+    border-bottom: 2px solid transparent;
+    transition: 0.5s;
+}
+
+.navbar a:hover, .navbar a.active {
+    border-color: #E74977;
+    color: #E74977;
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+}
+
+/* --- SECTION AREA --- */
+section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 8%;
+}
+
+.home-info {
+    max-width: 600px;
+}
+
+.home-info h2{
+    font-size: 3.5rem;
+    line-height: 0.9;
+}
+
+.home-info h3 {
+    font-size: clamp(1.2rem, 2.5vw, 2.3rem);
+    padding: 15px 0;
+    color: #361268;
+}
+
+.home-info p {
+    font-size: 1.1rem;
+    padding-bottom: 30px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.home-img .box {
+    height: 400px;
+    width: 400px;
+    max-width: 450px;
+    max-height: 450px;
+    min-width: 280px;
+    min-height: 280px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.home-img .box img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* --- BUTTON --- */
+.btn {
+    display: inline-block;
+    padding: 12px 35px;
+    border: 2px solid #fff;
+    border-radius: 40px;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    font-weight: 500;
+    transition: .5s;
+}
+
+.btn:hover {
+    background-color: white;
+    color: #000;
+}
+
+/* --- MOBILE RESPONSIVE (Mistakes Fixed) --- */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 6%;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .menu-icon i {
+        font-size: 22px; /* Logo ke size ke mutabiq */
+    }
+
+    /* Navbar Gap Fix */
+    .navbar {
+        position: absolute;
+        top: 20px;
+        right: 5%;
+        background: rgba(89, 89, 89, 0.442);
+        backdrop-filter: blur(15px);
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        border-radius: 20px;
+        border: 1px solid rgba(69, 67, 67, 0.1);
+        gap: 20px;
+        display: none;
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .navbar a {
+        margin-left: 0;
+        font-size: 1rem;
+    }
+
+    /* Section Mobile Layout */
+    section {
+        flex-direction: column-reverse; /* Image upar, text niche */
+        text-align: center;
+        padding-top: 20px;
+        gap: 30px;
+    }
+
+    .home-info {
+        width: 100%;
+    }
+
+    /* Entry Data/Text Size Fix */
+    .home-info p {
+        font-size: 1rem;
+        padding: 15px 0;
+    }
+
+    .home-img .box {
+        width: 250px;
+        height: 250px;
+    }
+}

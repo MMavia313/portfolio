@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaviaCode</title>    
+    <link rel="icon" type="image/x-icon" href="images.png">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+     <div class="container">
+        <header>
+           <a href="#" class="logo"><span style="font-size: 2vw; color: #E74977;">.</span>PORTFOLIO</a>
+           <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars" id="menu-bars"></i>
+                <i class="fa-solid fa-xmark" id="menu-close" style="display: none;"></i>
+            </div>
+           <nav class="navbar">
+               <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="#">Portfolio</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html">Contact</a>
+           </nav>
+       </header>
+        <section class="home animated">
+            <div class="home-detail">
+                <h1>Hi,It's <span style="color: #E74977">M.MAVIA</span></h1>
+                <h2>Front-end <span style="color: #E74977">Developer</span></h2>
+                <p> Hello, I'm [M Mavia], a passionate web developer/designer with a keen eye <br> for detail and a love for creating innovative digital solutions.
+.</p>
+                    <div class="download-social">
+                        <a href="#" class="btn">Download CV</a>
+                        <div class="social-icons">
+                            <a href="https://github.com/MMavia313" target="_blank"  style="margin-left: 20px;"><i class="ri-github-fill"></i></a>
+                            <a href="https://www.instagram.com/mvjwad.313/" target="_blank"><i class="ri-instagram-fill"></i></a>
+                            <a href="https://www.linkedin.com/in/muhammad-mavia-744585368/"  target="_blank"><i class="ri-linkedin-box-fill"></i></a>
+                            
+                        </div>
+                    </div>
+
+            </div>
+            
+            <div class="home-img">
+                <div class="box">
+                   <div class="in">
+                       <img src="images.png" alt="profile">
+                   </div>
+                </div>                
+            </div>
+        </section>
+
+     </div>
+
+    <script>
+        function toggleMenu() {
+    const navbar = document.querySelector('.navbar');
+    navbar.classList.toggle('active');
+    }
+    function toggleMenu() {
+    const navbar = document.querySelector('.navbar');
+    const bars = document.getElementById('menu-bars');
+    const close = document.getElementById('menu-close');
+
+    navbar.classList.toggle('active');
+
+    // Icon change karne ka logic
+    if (navbar.classList.contains('active')) {
+        bars.style.display = 'none';
+        close.style.display = 'block';
+    } else {
+        bars.style.display = 'block';
+        close.style.display = 'none';
+    }
+}
+    </script>
+</body>
+</html>
